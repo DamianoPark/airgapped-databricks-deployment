@@ -55,8 +55,8 @@ resource "aws_route53_record" "databricks_cp" {
   type    = "A"
 
   alias {
-    name                   = aws_vpc_endpoint.frontend.dns_entry[0].dns_name
-    zone_id                = aws_vpc_endpoint.frontend.dns_entry[0].hosted_zone_id
+    name                   = aws_vpc_endpoint.workspace.dns_entry[0].dns_name
+    zone_id                = aws_vpc_endpoint.workspace.dns_entry[0].hosted_zone_id
     evaluate_target_health = true
   }
 }
@@ -68,8 +68,8 @@ resource "aws_route53_record" "databricks_cp_wildcard" {
   type    = "A"
 
   alias {
-    name                   = aws_vpc_endpoint.frontend.dns_entry[0].dns_name
-    zone_id                = aws_vpc_endpoint.frontend.dns_entry[0].hosted_zone_id
+    name                   = aws_vpc_endpoint.workspace.dns_entry[0].dns_name
+    zone_id                = aws_vpc_endpoint.workspace.dns_entry[0].hosted_zone_id
     evaluate_target_health = true
   }
 }
