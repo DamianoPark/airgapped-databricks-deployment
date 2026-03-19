@@ -1,0 +1,19 @@
+# 필수 변수
+# databricks_account_id = "0d26daa6-5e44-4c97-a497-ef015f91254a"  # 기본값 사용 시 생략 가능
+# resource_prefix       = "db-airgap"
+
+# Bastion 설정
+# bastion_key_name      = "my-ssh-keypair"       # SSH 키 이름 (없으면 SSM만 사용)
+# bastion_allowed_cidrs = ["203.0.113.0/32"]      # SSH 접근 허용 IP
+
+# 추가 태그
+# tags = {
+#   Owner = "your-name"
+#   Team  = "field-engineering"
+# }
+
+# 환경변수로 설정 필요:
+# export DATABRICKS_CLIENT_ID="..."
+# export DATABRICKS_CLIENT_SECRET="..."
+# export AWS_ACCESS_KEY_ID="..."
+# export AWS_SECRET_ACCESS_KEY="..."
