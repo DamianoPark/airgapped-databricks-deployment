@@ -80,6 +80,7 @@ data "aws_iam_policy_document" "cross_account" {
       "s3:GetObject",
       "s3:GetObjectVersion",
       "s3:PutObject",
+      "s3:PutObjectAcl",
       "s3:DeleteObject",
       "s3:ListBucket",
       "s3:GetBucketLocation",
@@ -88,6 +89,20 @@ data "aws_iam_policy_document" "cross_account" {
       aws_s3_bucket.root.arn,
       "${aws_s3_bucket.root.arn}/*",
     ]
+  }
+
+  # KMS permissions for encrypted S3 bucket
+  statement {
+    sid    = "KMSAccess"
+    effect = "Allow"
+    actions = [
+      "kms:Decrypt",
+      "kms:Encrypt",
+      "kms:GenerateDataKey*",
+      "kms:DescribeKey",
+      "kms:ReEncrypt*",
+    ]
+    resources = [aws_kms_key.workspace_storage.arn]
   }
 
   # IAM PassRole for instance profiles

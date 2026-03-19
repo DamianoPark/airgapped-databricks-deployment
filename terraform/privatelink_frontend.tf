@@ -119,8 +119,4 @@ resource "databricks_mws_private_access_settings" "this" {
 
   public_access_enabled  = false
   private_access_level   = "ACCOUNT"
-
-  allowed_vpc_endpoint_ids = [
-    databricks_mws_vpc_endpoint.frontend.vpc_endpoint_id,
-  ]
 }

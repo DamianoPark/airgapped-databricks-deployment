@@ -47,18 +47,22 @@ resource "aws_s3_bucket_policy" "root" {
 }
 
 data "aws_iam_policy_document" "root_bucket_policy" {
-  # Databricks access
+  # Databricks cross-account role access
   statement {
     sid    = "DatabricksAccess"
     effect = "Allow"
     principals {
-      type        = "AWS"
-      identifiers = [aws_iam_role.cross_account.arn]
+      type = "AWS"
+      identifiers = [
+        aws_iam_role.cross_account.arn,
+        "arn:aws:iam::${local.databricks_account_principal}:root",
+      ]
     }
     actions = [
       "s3:GetObject",
       "s3:GetObjectVersion",
       "s3:PutObject",
+      "s3:PutObjectAcl",
       "s3:DeleteObject",
       "s3:ListBucket",
       "s3:GetBucketLocation",

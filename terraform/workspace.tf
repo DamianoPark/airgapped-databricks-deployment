@@ -60,8 +60,6 @@ resource "databricks_mws_workspaces" "this" {
   managed_services_customer_managed_key_id = databricks_mws_customer_managed_keys.managed_services.customer_managed_key_id
   storage_customer_managed_key_id          = databricks_mws_customer_managed_keys.workspace_storage.customer_managed_key_id
 
-  token {}
-
   depends_on = [
     aws_vpc_endpoint.workspace,
     aws_vpc_endpoint.relay,
